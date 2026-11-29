@@ -1,0 +1,8 @@
+Team members:
+1. Youssef Sherif Amin-1200968
+2. Abdelrahman Mahmoud-
+
+GitHub repository:
+https://github.com/youssefmohamed021-dotcom/assignment3-dqn-ddqn
+W&B project link:
+https://forge.coreweave.com/wandb/deslayer624-cufe-2026/assignment3-dqn-ddqn

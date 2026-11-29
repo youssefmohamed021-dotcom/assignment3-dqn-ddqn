@@ -1,0 +1,8 @@
+gymnasium[classic-control]>=1.0
+torch>=2.4
+numpy>=1.26
+wandb>=0.18
+imageio>=2.35
+imageio-ffmpeg>=0.5
+matplotlib>=3.9
+moviepy
