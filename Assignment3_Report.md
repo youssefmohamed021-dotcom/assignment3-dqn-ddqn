@@ -55,6 +55,18 @@ DDQN performed better than DQN. Its average test return was less negative (-77.3
 
 Both baseline methods ended at the 200-step time limit, with return -200. This is not a runtime error; it shows that the baseline configuration did not discover a reliable strategy in 100,000 steps. MountainCar has delayed reward and requires sustained left-right motion to build momentum, making exploration substantially harder than in CartPole. DDQN briefly improved at 80,000 steps during evaluation, but that behavior was not retained by the final policy.
 
+### End-to-end training time
+
+The following elapsed times were recovered from the W&B local run logs, from run initialization to completion. They include training, final evaluation, video recording, and W&B shutdown/sync, so they are useful end-to-end comparisons rather than pure GPU-training times.
+
+| Environment | DQN elapsed time | DDQN elapsed time | Comparison |
+|---|---:|---:|---|
+| CartPole-v1 | 8 min 42 s | 7 min 59 s | DDQN was about 43 s faster |
+| Acrobot-v1 | 18 min 42 s | 16 min 24 s | DDQN was about 2 min 18 s faster |
+| MountainCar-v0 | 11 min 50 s | 11 min 48 s | Effectively the same |
+
+The timing differences are small relative to the total experiment workflow and can vary by CPU load. Both algorithms used identical step budgets and hardware; the important result is that DDQN did not introduce a meaningful runtime penalty while improving Acrobot performance and stability.
+
 ## 4. Hyperparameter study: CartPole DDQN
 
 | Run | Changed parameter | Final mean return/duration | Std. duration | Observation |
